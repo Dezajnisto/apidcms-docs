@@ -19,7 +19,8 @@ All settings are stored in the `system_settings` table. Managed through the admi
 | `site_title` | `My site` | Site title |
 | `site_description` | `Site description` | Meta description |
 | `site_email` | — | Contact email |
-| `site_favicon` | — | Path to favicon |
+| `site_favicon` | — | Path or URL of the favicon file (`svg`, `png`, `ico`, `webp`, `jpeg`). The type is taken from the extension |
+| `site_icon_color` | `#1c1917` | Background colour of the letter icon used when no favicon file is set (`#RRGGBB`). The letter is automatically contrast-checked against it |
 | `posts_per_page` | `10` | Posts per page on the blog |
 | `maintenance_mode` | `0` | `1` — site in maintenance mode |
 

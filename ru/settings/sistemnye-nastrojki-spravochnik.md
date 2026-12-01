@@ -19,7 +19,8 @@ description: "Системные настройки — справочник"
 | `site_title` | `Мой сайт` | Название сайта |
 | `site_description` | `Описание сайта` | Meta description |
 | `site_email` | — | Контактный email |
-| `site_favicon` | — | Путь к favicon |
+| `site_favicon` | — | Путь или URL файла favicon (`svg`, `png`, `ico`, `webp`, `jpeg`). Тип определяется по расширению |
+| `site_icon_color` | `#1c1917` | Цвет фона иконки-буквы, когда файл favicon не задан (`#RRGGBB`). Буква автоматом контрастна фону |
 | `posts_per_page` | `10` | Записей на странице блога |
 | `maintenance_mode` | `0` | `1` — сайт в режиме обслуживания |
 

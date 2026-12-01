@@ -815,7 +815,7 @@
       "order": 70
     }
   },
-  "updated": "2026-11-27-v2.8.2",
+  "updated": "2026-12-02-v2.9.0",
   "admin_routes": {
     "/": "{lang}/quickstart/obzor-paneli-upravleniya.md",
     "/tables": "{lang}/content/obzor-tablic.md",
@@ -843,6 +843,27 @@
     "/ai/assistant": "{lang}/ai/ai-assistent.md"
   },
   "changelog": [
+    {
+      "version": "v2.9.0",
+      "release_date": "2026-12-02",
+      "slug": "v2-9-0",
+      "badge_type": "new",
+      "tags": "core,theme,favicon,settings",
+      "title": {
+        "ru": "v2.9.0 — иконка сайта: буква вместо белого листа",
+        "en": "v2.9.0 — site icon: a letter instead of a blank page"
+      },
+      "summary": {
+        "ru": "Во вкладке браузера сайт выглядел пустым листом: иконка бралась только из настройки site_favicon, а она пустая у большинства сайтов. Теперь ядро само решает, что положить в <link rel=\"icon\">: файл из настройки (с правильным типом — svg, png, ico) или сгенерированную иконку с первой буквой названия сайта на скруглённом квадрате. Цвет фона — новая настройка site_icon_color, цвет буквы подбирается по яркости фона. Иконка вставляется после рендера, если тема про неё не позаботилась, — поэтому она появляется на всех сайтах без правок тем.",
+        "en": "In a browser tab the site looked like a blank sheet: the icon came only from the site_favicon setting, which is empty on most sites. The core now decides what goes into <link rel=\"icon\"> itself: the file from the setting (with the correct type — svg, png, ico) or a generated icon with the first letter of the site name on a rounded square. The background colour is the new site_icon_color setting, and the letter colour is picked by the background luminance. The icon is injected after rendering when the theme has not taken care of it, so it shows up on every site without touching themes."
+      },
+      "whats_new": {
+        "ru": "- **`FrontController::siteIcon()`** — единый ответ «что в `link rel=icon`»\n- **Буква вместо пустого листа**: первая буква названия сайта на скруглённом квадрате\n- **`site_icon_color`** — цвет фона иконки-буквы (`#RRGGBB`), буква контрастная к фону\n- **Вставка в `<head>` после рендера**: тема не задала иконку — ядро добавит свою\n- **`apple-touch-icon` и `theme-color`** вместе с иконкой\n- **Тип по расширению** вместо всегда `image/x-icon`: SVG наконец показывается",
+        "en": "- **`FrontController::siteIcon()`** — a single answer to \"what goes into `link rel=icon`\"\n- **A letter instead of a blank page**: the first letter of the site name on a rounded square\n- **`site_icon_color`** — the background colour of the letter icon (`#RRGGBB`), letter contrast picked automatically\n- **Injected into `<head>` after rendering**: if the theme sets no icon, the core adds one\n- **`apple-touch-icon` and `theme-color`** come along with the icon\n- **Type from the extension** instead of always `image/x-icon`: SVG finally renders"
+      },
+      "content_url": "https://raw.githubusercontent.com/Dezajnisto/apidcms-docs/master/changelog/v2-9-0.md",
+      "order": 220
+    },
     {
       "version": "v2.8.2",
       "release_date": "2026-11-27",
@@ -2346,5 +2367,5 @@
       "intro": "Первый стабильный выпуск apidcms. Базовая CMS с ИИ-ассистентом, конструктором таблиц, Twig-шаблонами, файловым менеджером и формами. Исправлены критичные баги первого запуска."
     }
   ],
-  "version": "2.8.2"
+  "version": "2.9.0"
 }
