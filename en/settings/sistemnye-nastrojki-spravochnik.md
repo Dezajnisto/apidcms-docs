@@ -59,7 +59,7 @@ All settings are stored in the `system_settings` table. Managed through the admi
 | Key | Default | Description |
 |-----|---------|-------------|
 | `stats_enabled` | `0` | `1` — collection enabled |
-| `stats_retention_days` | `90` | How many days to keep data |
+| `stats_retention_days` | `30` | How many days to keep data |
 
 ---
 

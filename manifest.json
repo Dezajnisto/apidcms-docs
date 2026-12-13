@@ -815,7 +815,7 @@
       "order": 70
     }
   },
-  "updated": "2026-12-02-v2.9.0",
+  "updated": "2026-12-13-v2.10.0",
   "admin_routes": {
     "/": "{lang}/quickstart/obzor-paneli-upravleniya.md",
     "/tables": "{lang}/content/obzor-tablic.md",
@@ -843,6 +843,27 @@
     "/ai/assistant": "{lang}/ai/ai-assistent.md"
   },
   "changelog": [
+    {
+      "version": "v2.10.0",
+      "release_date": "2026-12-13",
+      "slug": "v2-10-0",
+      "badge_type": "new",
+      "tags": "core,statistics,settings,maintenance",
+      "title": {
+        "ru": "v2.10.0 — статистика без ботов и query-мусора, сжатие базы",
+        "en": "v2.10.0 — statistics without bots and query noise, database compaction"
+      },
+      "summary": {
+        "ru": "Таблица visit_stats на одном из сайтов разрослась до 1,9 млн строк и 832 МБ (98,6 % базы): в журнал писались query-строки фильтров, краулеры считались посетителями, а API-вызовы — просмотрами. Теперь собираются только GET-просмотры страниц, хранится путь без query, боты отсекаются по User-Agent, очистка идёт раз в сутки (по умолчанию 30 дней). Добавлена кнопка «Сжать базу» (VACUUM) — с размером базы и числом строк статистики рядом.",
+        "en": "On one site the visit_stats table grew to 1.9 million rows and 832 MB (98.6% of the database): filter query strings were stored, crawlers were counted as visitors and API calls as page views. Now only GET page views are collected, the path is stored without the query string, bots are filtered by User-Agent, and cleanup runs once a day (30 days by default). A \"Compact database\" button (VACUUM) was added, with the database size and statistics row count next to it."
+      },
+      "whats_new": {
+        "ru": "- **Фильтр краулеров по User-Agent**: поисковики, AI-краулеры, SEO-сканеры, curl/wget/python, headless-браузеры, пустой UA\n- **Хранится только путь**: query и fragment отбрасываются, токены из ссылок не попадают в базу\n- **Собираются только GET**: POST, `/api/`, `/admin`, `/form-handler`, `/chat/api/` — не посещения\n- **Очистка раз в сутки** через `stats_last_cleanup`, срок по умолчанию 30 дней (было 90)\n- **Кнопка «Сжать базу»** (VACUUM) с проверкой свободного места и отчётом «было → стало»",
+        "en": "- **Crawler filter by User-Agent**: search engines, AI crawlers, SEO scanners, curl/wget/python, headless browsers, empty UA\n- **Only the path is stored**: query and fragment are dropped, tokens from links never reach the database\n- **GET requests only**: POST, `/api/`, `/admin`, `/form-handler`, `/chat/api/` are not visits\n- **Cleanup once a day** via `stats_last_cleanup`, default retention 30 days (was 90)\n- **\"Compact database\" button** (VACUUM) with a free-space check and a \"before → after\" report"
+      },
+      "content_url": "https://raw.githubusercontent.com/Dezajnisto/apidcms-docs/master/changelog/v2-10-0.md",
+      "order": 230
+    },
     {
       "version": "v2.9.0",
       "release_date": "2026-12-02",
@@ -2367,5 +2388,5 @@
       "intro": "Первый стабильный выпуск apidcms. Базовая CMS с ИИ-ассистентом, конструктором таблиц, Twig-шаблонами, файловым менеджером и формами. Исправлены критичные баги первого запуска."
     }
   ],
-  "version": "2.9.0"
+  "version": "2.10.0"
 }
