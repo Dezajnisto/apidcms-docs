@@ -815,7 +815,7 @@
       "order": 70
     }
   },
-  "updated": "2026-12-13-v2.10.0",
+  "updated": "2026-12-14-v2.11.0",
   "admin_routes": {
     "/": "{lang}/quickstart/obzor-paneli-upravleniya.md",
     "/tables": "{lang}/content/obzor-tablic.md",
@@ -843,6 +843,27 @@
     "/ai/assistant": "{lang}/ai/ai-assistent.md"
   },
   "changelog": [
+    {
+      "version": "v2.11.0",
+      "release_date": "2026-12-14",
+      "slug": "v2-11-0",
+      "badge_type": "new",
+      "tags": "core,forms,consent,legal",
+      "title": {
+        "ru": "v2.11.0 — согласие на обработку ПД отдельным документом",
+        "en": "v2.11.0 — personal data consent as a standalone document"
+      },
+      "summary": {
+        "ru": "С 01.09.2025 согласие на обработку персональных данных должно быть оформлено отдельно от иных документов (156-ФЗ). Чекбокс форм теперь ссылается на самостоятельный документ «Согласие на обработку персональных данных» (по умолчанию /consent), а не на Политику. Появились опции consent_url и consent_version, а журнал pd_consent.log пишет имя формы и редакцию согласия.",
+        "en": "Since 01.09.2025 consent to personal data processing must be executed separately from other documents (156-FZ). The form checkbox now refers to a standalone Personal Data Processing Consent document (default /consent) instead of the Policy. New consent_url and consent_version options were added, and pd_consent.log records the form name and consent revision."
+      },
+      "whats_new": {
+        "ru": "- **Отдельное согласие**: чекбокс ссылается на самостоятельную страницу согласия, а не на Политику\n- **`consent_url` и `consent_version`** — опции `render_form()` (по умолчанию `/consent`, `2026-12-14`)\n- **Журнал согласий**: `storage/logs/pd_consent.log` пишет форму и редакцию текста\n- **Документация раздела Формы** обновлена (RU+EN)",
+        "en": "- **Standalone consent**: the checkbox links to a separate consent page, not the Policy\n- **`consent_url` and `consent_version`** — `render_form()` options (default `/consent`, `2026-12-14`)\n- **Consent log**: `storage/logs/pd_consent.log` records the form name and text revision\n- **Forms documentation updated** (RU+EN)"
+      },
+      "content_url": "https://raw.githubusercontent.com/Dezajnisto/apidcms-docs/master/changelog/v2-11-0.md",
+      "order": 240
+    },
     {
       "version": "v2.10.0",
       "release_date": "2026-12-13",
@@ -2388,5 +2409,5 @@
       "intro": "Первый стабильный выпуск apidcms. Базовая CMS с ИИ-ассистентом, конструктором таблиц, Twig-шаблонами, файловым менеджером и формами. Исправлены критичные баги первого запуска."
     }
   ],
-  "version": "2.10.0"
+  "version": "2.11.0"
 }

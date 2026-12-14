@@ -50,16 +50,18 @@ The checkbox will appear, data will be **stored in the log only** (not in the da
 
 ## ✅ What Needs to Be Done on a New Project
 
-### 1. Create a Privacy Policy Page
+### 1. Create a Policy and a Separate Consent
 
-1. Create a page in the admin panel or insert directly into the `pages` table:
-   - **slug:** `confidential`
-   - **title:** "Privacy Policy"
-   - **status:** `active`
+The Policy and the consent are **different documents**. Since 01.09.2025 consent to personal data processing must be executed separately from other information and documents (Art. 9(1) of Federal Law No. 152-FZ as amended by No. 156-FZ).
 
-2. The `page.html.twig` template already contains styles for legal documents.
-
-3. **Standard template** — in the project files: `apidcms/confidential_template.md`
+1. Create a Privacy Policy page (slug `confidential` or your own).
+2. Create a separate "Personal Data Processing Consent" page:
+   - **slug:** `consent` (the checkbox points to `/consent` by default)
+   - **title:** "Personal Data Processing Consent"
+   - content: operator, purposes, data list, actions, term, withdrawal procedure, link to the Policy.
+3. If needed, override the URL or revision in the form call:
+   `render_form('contacts', { consent_url: '/my-consent', consent_version: '2026-12-14' })`.
+4. Do **not** include consent in the offer, user agreement or Policy text.
 
 ### 2. Create a Public Offer Page
 
@@ -76,12 +78,12 @@ If the site collects personal data → submit a notification via **Gosuslugi** t
 On every form submission with the checkbox checked, the system writes a line to the log:
 
 ```
-admin/storage/logs/pd_consent.log
+storage/logs/pd_consent.log
 ```
 
 **Line format:**
 ```
-2026-06-19 23:15:15 | 192.168.1.1 | contacts | id=42 | Mozilla/5.0...
+2026-12-14 12:00:00 | 192.168.1.1 | contacts | id=42 | form=contacts | consent_version=2026-12-14 | Mozilla/5.0...
 ```
 
 **What is recorded:**
@@ -89,6 +91,8 @@ admin/storage/logs/pd_consent.log
 - Sender's IP address
 - Table where the data was saved
 - Record ID in the table
+- Form name
+- Consent text revision
 - User-Agent
 
 ---
