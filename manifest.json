@@ -755,6 +755,24 @@
         "en": "SEO plugin: meta tags, Open Graph and JSON-LD, sitemap.xml, 301 redirects, a 404 log and a per-page checklist with a score."
       },
       "content_url": "https://raw.githubusercontent.com/Dezajnisto/apidcms-docs/master/{lang}/features/seo.md"
+    },
+    {
+      "slug": "media-presety",
+      "title": {
+        "ru": "Пресеты изображений",
+        "en": "Image Presets"
+      },
+      "section": "settings",
+      "section_title": {
+        "ru": "Настройки",
+        "en": "Settings & System"
+      },
+      "order": 345,
+      "description": {
+        "ru": "Уменьшенные копии картинок (WebP) для фронта: пресеты, функция img(), пересборка из файлового менеджера и CLI. Оригиналы не меняются.",
+        "en": "Resized image derivatives (WebP) for the frontend: presets, the img() helper, rebuild from the file manager and CLI. Originals are never changed."
+      },
+      "content_url": "https://raw.githubusercontent.com/Dezajnisto/apidcms-docs/master/{lang}/settings/media-presety.md"
     }
   ],
   "sections": {
@@ -815,7 +833,7 @@
       "order": 70
     }
   },
-  "updated": "2026-12-14-v2.11.0",
+  "updated": "2026-12-15-v2.12.0",
   "admin_routes": {
     "/": "{lang}/quickstart/obzor-paneli-upravleniya.md",
     "/tables": "{lang}/content/obzor-tablic.md",
@@ -843,6 +861,27 @@
     "/ai/assistant": "{lang}/ai/ai-assistent.md"
   },
   "changelog": [
+    {
+      "version": "v2.12.0",
+      "release_date": "2026-12-15",
+      "slug": "v2-12-0",
+      "badge_type": "new",
+      "tags": "core,media,images,webp,twig,filemanager",
+      "title": {
+        "ru": "v2.12.0 — пресеты изображений: лёгкие WebP-копии и адаптивные картинки",
+        "en": "v2.12.0 — image presets: lightweight WebP copies and responsive images"
+      },
+      "summary": {
+        "ru": "Ядро научилось строить уменьшенные копии картинок (WebP) под разные места сайта, не трогая оригиналы. Пресеты включаются одной строкой в config/front.php; шаблоны получают готовый <picture> через функцию img() с srcset/sizes, lazy-загрузкой и fetchpriority. Кнопка «Пересобрать пресеты» в файловом менеджере и CLI-скрипт строят копии для уже загруженных файлов.",
+        "en": "The core can now build resized WebP copies of uploaded images for different places on the site without touching originals. Presets are opt-in via config/front.php; templates get a ready <picture> from the img() helper with srcset/sizes, lazy loading and fetchpriority. A 'Rebuild presets' button in the file manager and a CLI script build copies for existing uploads."
+      },
+      "whats_new": {
+        "ru": "- **Пресеты изображений (`Core\\Media`)** — WebP-копии thumb/card/half/full в `storage/uploads/_derived`, оригинал остаётся; свой набор пресетов в `config/front.php` (`images.presets`), формат/качество/кроп (`height`)\n- **Twig `img(src, options)`** — `<picture>` с `srcset`/`sizes`, `width`/`height`, `loading`/`decoding`, `priority` (eager + fetchpriority=high); `img_url(src, preset)` — прямой URL копии\n- **Генерация сама** — при загрузке через файловый менеджер, лениво при первом рендере, по кнопке «Пересобрать пресеты» и CLI `tools/media-rebuild.php [--force]`\n- **Удаление/переименование** файлов и папок подчищает копии; папка `_derived` скрыта в файловом менеджере\n- **Документация RU+EN**: раздел «Пресеты изображений», обновлены «Файловый менеджер» и «Twig-функции и фильтры»",
+        "en": "- **Image presets (`Core\\Media`)** — WebP copies thumb/card/half/full in `storage/uploads/_derived`; originals stay untouched; custom presets in `config/front.php` (`images.presets`), format/quality/crop (`height`)\n- **Twig `img(src, options)`** — `<picture>` with `srcset`/`sizes`, `width`/`height`, `loading`/`decoding`, `priority` (eager + fetchpriority=high); `img_url(src, preset)` — direct copy URL\n- **Automatic generation** — on file manager upload, lazily on first render, via the 'Rebuild presets' button and CLI `tools/media-rebuild.php [--force]`\n- **Delete/rename** of files and folders cleans up copies; the `_derived` folder is hidden in the file manager\n- **Docs RU+EN**: new 'Image Presets' section, 'File Manager' and 'Twig Functions & Filters' updated"
+      },
+      "content_url": "https://raw.githubusercontent.com/Dezajnisto/apidcms-docs/master/changelog/v2-12-0.md",
+      "order": 250
+    },
     {
       "version": "v2.11.0",
       "release_date": "2026-12-14",
@@ -2409,5 +2448,5 @@
       "intro": "Первый стабильный выпуск apidcms. Базовая CMS с ИИ-ассистентом, конструктором таблиц, Twig-шаблонами, файловым менеджером и формами. Исправлены критичные баги первого запуска."
     }
   ],
-  "version": "2.11.0"
+  "version": "2.12.0"
 }

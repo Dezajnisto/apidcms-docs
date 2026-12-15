@@ -111,6 +111,30 @@ Gets related records via a many-to-many pivot table.
 
 Returns an array of records from the target table. For single relations (1:M), use `get_record()`.
 
+### `img(src, options)`
+
+Builds a responsive image: `<picture>` with WebP presets (`srcset` + `sizes`) and the original inside `<img>`. With presets disabled it returns a plain `<img>` with `loading`/`decoding` and `width`/`height`. See the "Image Presets" section for details.
+
+```twig
+{{ img(item.cover, {
+    alt: item.title,
+    sizes: '(max-width: 720px) 100vw, (max-width: 1060px) 50vw, 380px'
+}) }}
+
+{# above the fold: no lazy, high priority #}
+{{ img(item.image, {alt: item.name, sizes: '420px', priority: true}) }}
+```
+
+Options: `alt`, `sizes`, `class`, `id`, `title`, `picture_class`, `loading`, `decoding`, `priority`, `fetchpriority`, `width`, `height`.
+
+### `img_url(src, preset)`
+
+URL of a single preset copy (or the original when there is none):
+
+```twig
+<img src="{{ img_url(item.image, 'thumb') }}" alt="">
+```
+
 ### `session_id()`
 
 Returns the current session ID (for CSRF tokens, etc.).

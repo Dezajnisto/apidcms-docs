@@ -99,3 +99,16 @@ The grid thumbnail (64×64) does not load the original — it is generated **on 
 - Modification date (hidden on mobile)
 - Action buttons on the right
 - Row highlighted in blue on click
+
+---
+
+## 🖼 Image Presets
+
+When the site enables presets (`images.enabled = true` in `config/front.php`), the file manager handles them automatically:
+
+- uploading an image immediately creates resized copies (`thumb`, `card`, `half`, `full` and your own presets) in `storage/uploads/_derived/<preset>/...` — the **original is not changed**;
+- the **"Rebuild presets"** button in the top bar builds copies for every image in `storage/uploads` (including those uploaded before enabling);
+- deleting or renaming a file/folder removes/renames its derivatives together with the original;
+- the service `_derived` folder is hidden from the file list.
+
+More details: see the **"Image Presets"** section (`settings/media-presety`).

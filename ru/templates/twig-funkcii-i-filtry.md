@@ -111,6 +111,30 @@ description: "Twig-функции и фильтры"
 
 Возвращает массив записей из целевой таблицы. Для одиночных связей (1:M) используйте `get_record()`.
 
+### `img(src, options)`
+
+Строит адаптивную картинку: `<picture>` с WebP-пресетами (`srcset` + `sizes`) и оригиналом в `<img>`. Если пресеты выключены — обычный `<img>` с `loading`/`decoding` и `width`/`height`. Подробно о пресетах — раздел «Пресеты изображений».
+
+```twig
+{{ img(item.cover, {
+    alt: item.title,
+    sizes: '(max-width: 720px) 100vw, (max-width: 1060px) 50vw, 380px'
+}) }}
+
+{# первый экран: без lazy, высокий приоритет #}
+{{ img(item.image, {alt: item.name, sizes: '420px', priority: true}) }}
+```
+
+Опции: `alt`, `sizes`, `class`, `id`, `title`, `picture_class`, `loading`, `decoding`, `priority`, `fetchpriority`, `width`, `height`.
+
+### `img_url(src, preset)`
+
+URL одной пресет-копии (или оригинала, если копии нет):
+
+```twig
+<img src="{{ img_url(item.image, 'thumb') }}" alt="">
+```
+
 ### `session_id()`
 
 Возвращает ID текущей сессии (для CSRF-токенов и т.д.).
