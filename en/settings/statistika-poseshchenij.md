@@ -86,3 +86,48 @@ number of statistics rows and the date range are shown next to the button.
 ## Disabling
 
 `stats_enabled = 0` — collection stops. Existing data is preserved.
+
+---
+
+## Cookie consent journal
+
+Alongside visit statistics the core keeps a journal of cookie banner decisions
+(`cookie_consent_log`). It exists because a choice stored in the visitor's
+browser (localStorage) is not proof of consent: art. 9 part 5 of 152-FZ requires
+the operator to be able to confirm that consent was given.
+
+The banner posts the decision to `POST /cookie-consent` (a `sendBeacon` call,
+JSON body as `text/plain`, so no preflight request is needed). What is stored:
+time (UTC), decision (`analytics` or `necessary`), banner text version, a salted
+IP hash (the raw IP is never written), User-Agent and page path. Unknown
+decisions are rejected with `{"ok":false}`.
+
+`/admin/stats` now has a "Cookie consents" block: how many visitors accepted
+analytics, how many refused, the consent share for the period and the latest
+decisions. The block works even when visit statistics are off: the consent
+journal does not depend on them.
+
+**Changing the decision.** Any page with the `#cookie-consent` (or `#cookies`)
+anchor shows the banner again - that is the revocation path required by art. 9
+part 2 of 152-FZ.
+
+**The banner itself** is a single core template,
+`partials/cookie-consent.html.twig`. A theme passes only the counter id and the
+legal page URLs:
+
+```twig
+{% include 'partials/cookie-consent.html.twig' with {
+    metrika_id: 12345678,
+    policy_url: '/privacy',
+    consent_url: '/consent-analytics'
+} %}
+```
+
+Parameters: `metrika_id` (required; without it the banner is not rendered),
+`policy_url`, `consent_url`, `webvisor` (`true` by default), `version` (banner
+text version, stored with the decision), `texts` (label overrides). Metrika is
+loaded only after "Accept analytics" is clicked.
+
+**Journal retention** is the `consent_retention_days` setting, 730 days by
+default, 30 minimum. Cleanup runs at most once a day; the date of the last run
+is kept in `consent_last_cleanup`.

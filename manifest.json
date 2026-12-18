@@ -833,7 +833,7 @@
       "order": 70
     }
   },
-  "updated": "2026-12-15-v2.12.0",
+  "updated": "2026-12-18-v2.13.0",
   "admin_routes": {
     "/": "{lang}/quickstart/obzor-paneli-upravleniya.md",
     "/tables": "{lang}/content/obzor-tablic.md",
@@ -861,6 +861,27 @@
     "/ai/assistant": "{lang}/ai/ai-assistent.md"
   },
   "changelog": [
+    {
+      "version": "v2.13.0",
+      "release_date": "2026-12-18",
+      "slug": "v2-13-0",
+      "badge_type": "new",
+      "tags": "core,consent,cookies,statistics,legal",
+      "title": {
+        "ru": "v2.13.0 - журнал согласий на cookie: доказательство вместо localStorage",
+        "en": "v2.13.0 - cookie consent journal: proof instead of localStorage"
+      },
+      "summary": {
+        "ru": "Выбор в cookie-баннере хранился только в localStorage браузера, а по ч. 5 ст. 9 152-ФЗ оператор обязан доказать согласие. Ядро получило журнал решений cookie_consent_log и маршрут POST /cookie-consent (sendBeacon, без preflight), блок «Согласия на cookie» на /admin/stats, единый шаблон баннера partials/cookie-consent.html.twig вместо копии в каждой теме и путь отзыва согласия через якорь #cookie-consent.",
+        "en": "The cookie banner decision lived only in localStorage, while art. 9 part 5 of 152-FZ obliges the operator to prove consent. The core now has a decision journal (cookie_consent_log) and a POST /cookie-consent route (sendBeacon, no preflight), a 'Cookie consents' block on /admin/stats, a single banner template partials/cookie-consent.html.twig instead of a copy in every theme, and a revocation path via the #cookie-consent anchor."
+      },
+      "whats_new": {
+        "ru": "- **Журнал согласий (`Cookie\\CookieConsent`)** - таблица `cookie_consent_log`: время UTC, решение, версия текста баннера, хеш IP с солью, User-Agent, путь страницы; сырой IP не хранится\n- **`POST /cookie-consent`** - решение уходит маячком `sendBeacon` (JSON как `text/plain`), поэтому не теряется при закрытии вкладки и не требует preflight\n- **Блок «Согласия на cookie» на `/admin/stats`** - приняли, отказались, доля согласий, последние решения; работает и при выключенном сборе статистики\n- **Единый шаблон баннера** `partials/cookie-consent.html.twig` - тема передаёт `metrika_id`, `policy_url`, `consent_url`; версия текста попадает в журнал\n- **Отзыв согласия** - якорь `#cookie-consent` показывает баннер заново (ч. 2 ст. 9)\n- **`consent_retention_days`** - срок хранения журнала, по умолчанию 730 дней, очистка раз в сутки",
+        "en": "- **Consent journal (`Cookie\\CookieConsent`)** - the `cookie_consent_log` table: UTC time, decision, banner text version, salted IP hash, User-Agent, page path; the raw IP is never stored\n- **`POST /cookie-consent`** - the decision is sent with a `sendBeacon` call (JSON as `text/plain`), so it survives a closed tab and needs no preflight\n- **'Cookie consents' block on `/admin/stats`** - accepted, refused, consent share, latest decisions; works even when visit stats are off\n- **One banner template** `partials/cookie-consent.html.twig` - the theme passes `metrika_id`, `policy_url`, `consent_url`; the text version is stored with the decision\n- **Revocation** - the `#cookie-consent` anchor shows the banner again (art. 9 part 2)\n- **`consent_retention_days`** - journal retention, 730 days by default, cleanup once a day"
+      },
+      "content_url": "https://raw.githubusercontent.com/Dezajnisto/apidcms-docs/master/changelog/v2-13-0.md",
+      "order": 260
+    },
     {
       "version": "v2.12.0",
       "release_date": "2026-12-15",
@@ -2448,5 +2469,5 @@
       "intro": "Первый стабильный выпуск apidcms. Базовая CMS с ИИ-ассистентом, конструктором таблиц, Twig-шаблонами, файловым менеджером и формами. Исправлены критичные баги первого запуска."
     }
   ],
-  "version": "2.12.0"
+  "version": "2.13.0"
 }
