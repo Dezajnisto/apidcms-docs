@@ -131,3 +131,71 @@ loaded only after "Accept analytics" is clicked.
 **Journal retention** is the `consent_retention_days` setting, 730 days by
 default, 30 minimum. Cleanup runs at most once a day; the date of the last run
 is kept in `consent_last_cleanup`.
+
+---
+
+## Visits, bounce rate and time on site
+
+Page views are counted per page; visits are rebuilt on the server: a visit is a
+chain of page views from the same visitor with gaps shorter than 30 minutes. The
+visitor is recognised by a hash of IP + User-Agent + site salt + calendar day, so
+nothing is stored on the device and tomorrow it is already a different hash.
+
+From that the core derives:
+
+- **bounce rate** - visits with a single page view;
+- **time on site** - from the first page view of a visit to the last (same rule as
+  Plausible: a single-page visit has zero duration);
+- **pages per visit**;
+- **entry and exit pages**;
+- **paths through the site** - the chain of pages inside a visit (up to 15 steps);
+- **UTM tags and channels**: `utm_source`, `utm_medium`, `utm_campaign` are taken
+  from the query string of the first page view of the visit.
+
+The data lives in the `visit_session` table and is cleaned up together with the
+statistics (`stats_retention_days`).
+
+Limitations: changing networks mid-session produces two visits, and two people
+behind the same NAT with the same browser produce one. The unique count in the
+page view block is approximate; the exact visitor figure comes from visits.
+
+---
+
+## Events and goals
+
+An event is a named action: form submitted, button clicked, file downloaded. It is
+sent from the browser in one line:
+
+```js
+navigator.sendBeacon('/stats/event', JSON.stringify({ name: 'form_sent', path: location.pathname }));
+```
+
+The server accepts `POST /stats/event` (JSON as `text/plain`, no preflight),
+validates the name (`[a-z0-9_.-]`, up to 64 characters) and stores a
+day × event × page row in the `visit_event` table. Bot requests are dropped.
+Events can also be counted from PHP: `\Core\VisitEvent::record($db, 'form_sent')`.
+
+The dashboard shows events for the period and the pages where they fire.
+
+---
+
+## Period comparison, 404, realtime and CSV
+
+- **Delta on the KPI cards** - compared with the same period before the current one.
+- **404 errors** - paths that answer 404 with hit counts. Search engine crawlers see
+  these, so the report catches broken links before they reach the index.
+- **On the site now** - visitors in the last 30 minutes.
+- **`/stats/export?days=N`** - CSV export: top pages, hits by day, visits, entry and
+  exit, sources, campaigns, events, 404s and the consent journal. The file has a BOM
+  and `;` delimiter, so Excel opens it as is.
+
+---
+
+## Statistics via API and the assistant
+
+- `GET /api/v1/stats?days=7` - the same numbers as a summary (page views, visits,
+  bounce rate, time, entry/exit, sources, campaigns, events, 404s, daily series).
+- The `stats.get` tool of the built-in assistant and the MCP server - ask "how many
+  visitors yesterday", "what grew this week", "which pages return 404".
+
+No exports and no panel needed: same data as the dashboard.

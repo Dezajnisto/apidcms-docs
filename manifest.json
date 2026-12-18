@@ -833,7 +833,7 @@
       "order": 70
     }
   },
-  "updated": "2026-12-18-v2.13.0",
+  "updated": "2026-12-18-v2.14.0",
   "admin_routes": {
     "/": "{lang}/quickstart/obzor-paneli-upravleniya.md",
     "/tables": "{lang}/content/obzor-tablic.md",
@@ -861,6 +861,27 @@
     "/ai/assistant": "{lang}/ai/ai-assistent.md"
   },
   "changelog": [
+    {
+      "version": "v2.14.0",
+      "release_date": "2026-12-18",
+      "slug": "v2-14-0",
+      "badge_type": "new",
+      "tags": "core,statistics,visits,events,api,mcp",
+      "title": {
+        "ru": "v2.14.0 - визиты, отказы, события и 404 без cookie и без Метрики",
+        "en": "v2.14.0 - visits, bounce rate, events and 404s without cookies or Metrika"
+      },
+      "summary": {
+        "ru": "Визиты восстанавливаются на сервере из цепочки просмотров (пауза меньше 30 минут), без cookie и без JavaScript: появились отказы, время на сайте, страниц за визит, страницы входа и выхода, пути по сайту и UTM-кампании. Добавлены события-цели (POST /stats/event), отчёт по 404, сравнение с предыдущим периодом, реальное время, выгрузка CSV и сводка в API и ассистенте (stats.get).",
+        "en": "Visits are rebuilt on the server from a chain of page views (gaps under 30 minutes), with no cookies and no JavaScript: that gives bounce rate, time on site, pages per visit, entry and exit pages, paths through the site and UTM campaigns. Named events (POST /stats/event), a 404 report, previous-period comparison, realtime, CSV export and a stats.get summary for the API and the assistant were added as well."
+      },
+      "whats_new": {
+        "ru": "- **`Core\\VisitSession`** - визиты без cookie: хеш IP + User-Agent + соль + день, отказы, время на сайте, вход и выход, пути, UTM\n- **`Core\\VisitEvent` и `POST /stats/event`** - события и цели через `sendBeacon`, агрегаты день × событие × страница\n- **Отчёт по 404** - адреса, которые видят поисковые роботы, с числом попаданий\n- **Дельта к предыдущему периоду** на карточках KPI и **реальное время** (30 минут)\n- **Выгрузка CSV** (`/stats/export?days=N`): страницы, дни, визиты, вход/выход, источники, кампании, события, 404, согласия\n- **`GET /api/v1/stats` и инструмент `stats.get`** для ассистента и MCP",
+        "en": "- **`Core\\VisitSession`** - cookieless visits: hash of IP + User-Agent + salt + day, bounce rate, time on site, entry/exit, paths, UTM\n- **`Core\\VisitEvent` and `POST /stats/event`** - events and goals via `sendBeacon`, aggregated per day x event x page\n- **404 report** - URLs that search crawlers see, with hit counts\n- **Previous-period delta** on the KPI cards and **realtime** (30 minutes)\n- **CSV export** (`/stats/export?days=N`): pages, days, visits, entry/exit, sources, campaigns, events, 404s, consents\n- **`GET /api/v1/stats` and the `stats.get` tool** for the assistant and MCP"
+      },
+      "content_url": "https://raw.githubusercontent.com/Dezajnisto/apidcms-docs/master/changelog/v2-14-0.md",
+      "order": 270
+    },
     {
       "version": "v2.13.0",
       "release_date": "2026-12-18",
@@ -2469,5 +2490,5 @@
       "intro": "Первый стабильный выпуск apidcms. Базовая CMS с ИИ-ассистентом, конструктором таблиц, Twig-шаблонами, файловым менеджером и формами. Исправлены критичные баги первого запуска."
     }
   ],
-  "version": "2.13.0"
+  "version": "2.14.0"
 }
